@@ -3,7 +3,7 @@ import os
 for key in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','VECLIB_MAXIMUM_THREADS']:
     os.environ[key] = '1'
 import numpy as np
-import csv, json, time, platform, hashlib
+import csv, json, time, platform
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/'data' if (ROOT/'data').is_dir() else ROOT
@@ -93,5 +93,5 @@ def main():
     with open(ROOT/'results.csv','w') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
     (ROOT/'traces.json').write_text(json.dumps(histories))
-    (ROOT/'environment.json').write_text(json.dumps(dict(python=platform.python_version(),numpy=np.__version__,platform=platform.platform(),machine=platform.machine(),checks=check,data_sha256=hashlib.sha256((DATA/'wdbc.data').read_bytes()).hexdigest()),indent=2))
+    (ROOT/'environment.json').write_text(json.dumps(dict(python=platform.python_version(),numpy=np.__version__,platform=platform.platform(),machine=platform.machine(),checks=check),indent=2))
 if __name__=='__main__': main()

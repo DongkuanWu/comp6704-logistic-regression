@@ -31,7 +31,7 @@ Outputs
 results.csv: iterations, convergence flag, objective, gradient norm,
 solver time, common spectral preprocessing time, held-out metrics, backtracks.
 traces.json: keys dataset|seed|lambda|method; rows [iteration,seconds,F,gradient_norm].
-environment.json: Python/NumPy/platform, numerical checks and data SHA256.
+environment.json: Python/NumPy/platform, numerical checks.
 Times include diagnostics; NAG checks the gradient at w and updates at v.
 A single timing per seed is recorded; algorithm order is fixed. Hardware affects time.
 GD fails the tolerance in all weakly regularized WDBC runs; report these as capped.
@@ -51,7 +51,6 @@ https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
 License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Retrieved for this study on 2026-12-10. Original wdbc.data and wdbc.names included.
 Source data are unchanged. Transformations occur in memory as described above.
-SHA256(wdbc.data): d606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a
 
 Limitations
 Small real dataset, three overlapping test splits, no large-scale claims,
